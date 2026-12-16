@@ -1,0 +1,64 @@
+{
+  "name": "@cleverlin/bui-vue",
+  "version": "1.0.0",
+  "description": "BUI Vue — Blender-style panels, inputs, menus and color tools as a Vue 3 component library, with a bilingual workbench demo.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "homepage": "https://lincong1987.github.io/bui-vue/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lincong1987/bui-vue.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lincong1987/bui-vue/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "component-library",
+    "ui-components",
+    "blender",
+    "typescript",
+    "vite",
+    "ui"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 9867 --strictPort",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 9867 --strictPort",
+    "build:lib": "vue-tsc --noEmit && vite build -c vite.lib.config.ts",
+    "prepare": "vite build -c vite.lib.config.ts"
+  },
+  "dependencies": {
+    "vue": "^3.5.43"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@vue/tsconfig": "^0.8.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.2.1",
+    "vue-tsc": "^3.4.1"
+  },
+  "main": "dist-lib/bui-vue.js",
+  "module": "dist-lib/bui-vue.js",
+  "style": "dist-lib/style.css",
+  "exports": {
+    ".": "./dist-lib/bui-vue.js",
+    "./style.css": "./dist-lib/style.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist-lib",
+    "src/lib",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ]
+}

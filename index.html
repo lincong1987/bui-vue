@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BUI Vue — Blender-style UI components for Vue 3</title>
+    <meta
+      name="description"
+      content="BUI Vue is a Vue 3 component library for Blender-style tools: panels, number scrubbing, vector fields, fuzzy menus, pie menus and color pickers, with a bilingual interactive workbench."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        try {
+          const theme = localStorage.getItem("bui-vue-theme");
+          root.dataset.theme = theme === "light" ? "light" : "dark";
+          const saved = localStorage.getItem("bui-vue-lang");
+          const lang = saved === "zh" || saved === "en" ? saved : /^zh(?:-|$)/i.test(navigator.language || "en") ? "zh" : "en";
+          root.lang = lang === "zh" ? "zh-CN" : "en";
+        } catch {
+          // Storage can be unavailable in private modes.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
